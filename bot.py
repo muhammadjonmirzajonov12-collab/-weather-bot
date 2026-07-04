@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """Send a message when the command /start is issued."""
-    user = update.e_user
+    user = update.effective_user
     welcome_message = f"""
  Salom {user.first_name}! 👋
 
