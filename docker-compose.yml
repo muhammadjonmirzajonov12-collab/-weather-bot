@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  weather-bot:
+    build: .
+    container_name: weather-bot
+    restart: unless-stopped
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - OPENWEATHER_API_KEY=${OPENWEATHER_API_KEY}
+      - UPDATE_INTERVAL=${UPDATE_INTERVAL:-10800}
+      - DEFAULT_CITY=${DEFAULT_CITY:-Tashkent}
+    volumes:
+      - ./logs:/app/logs
